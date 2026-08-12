@@ -15,6 +15,7 @@ function App() {
   const [dependencies, setDependencies] = useState({});
 
   const installPackage = (pkg) => {
+    console.log('Installing:', pkg.name);
     setDependencies(prev => ({
       ...prev,
       [pkg.name]: pkg.version
@@ -22,6 +23,7 @@ function App() {
   };
 
   const uninstallPackage = (pkgName) => {
+    console.log('Uninstalling:', pkgName);
     setDependencies(prev => {
       const newDeps = { ...prev };
       delete newDeps[pkgName];
@@ -87,7 +89,7 @@ function App() {
           <h2><Package /> NPM Registry (Mock)</h2>
           <div className="package-list">
             {AVAILABLE_PACKAGES.map((pkg) => {
-              const isInstalled = dependencies.hasOwnProperty(pkg.name);
+              const isInstalled = Boolean(dependencies[pkg.name]);
               return (
                 <div key={pkg.name} className="package-item">
                   <div className="package-info">
